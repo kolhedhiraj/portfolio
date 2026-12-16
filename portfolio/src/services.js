@@ -3,6 +3,9 @@ export const services = [
     slug: 'website-development',
     number: '01',
     name: 'Website development',
+    seoTitle: 'Website Development in Badlapur | Shree Balaji Technologies',
+    metaDescription:
+      'Responsive business websites in Badlapur, built with React, Next.js or WordPress. Plan your content, design and launch with Shree Balaji Technologies.',
     description:
       'Fast, mobile-friendly business websites, thoughtfully built with React, Next.js or WordPress.',
     icon: 'browser',
@@ -40,6 +43,9 @@ export const services = [
     slug: 'web-apps-portals',
     number: '02',
     name: 'Web apps & portals',
+    seoTitle: 'Web App Development in Badlapur | Shree Balaji Technologies',
+    metaDescription:
+      'Custom web apps, dashboards and portals built around your workflow with React, Angular and Node.js by Shree Balaji Technologies.',
     description:
       'Custom dashboards, portals and business applications shaped around the way your team works.',
     icon: 'app',
@@ -75,6 +81,9 @@ export const services = [
     slug: 'e-commerce',
     number: '03',
     name: 'E-commerce',
+    seoTitle: 'Shopify E-commerce Development | Shree Balaji Technologies',
+    metaDescription:
+      'Plan a Shopify store with product collections, checkout and payment setup, plus email marketing connections for your business.',
     description:
       'Shopify stores with smooth shopping journeys, payment setup and email marketing integration.',
     icon: 'shop',
@@ -112,6 +121,9 @@ export const services = [
     slug: 'website-software-care',
     number: '04',
     name: 'Website & software care',
+    seoTitle: 'Website & Software Support in Badlapur | Shree Balaji Technologies',
+    metaDescription:
+      'Troubleshooting, bug fixes, compatibility updates and performance improvements for existing websites and software in Badlapur.',
     description:
       'Keep the tools you rely on healthy with updates, troubleshooting, bug fixes and speed improvements.',
     icon: 'care',
@@ -147,6 +159,9 @@ export const services = [
     slug: 'website-maintenance',
     number: '05',
     name: 'Website maintenance',
+    seoTitle: 'Website Maintenance in Badlapur | Shree Balaji Technologies',
+    metaDescription:
+      'Website maintenance in Badlapur: content updates, backups, CMS and plugin checks, form testing and routine website health reviews.',
     description:
       'Proactive upkeep for website content, updates, backups, forms and day-to-day reliability.',
     icon: 'maintenance',
@@ -184,6 +199,9 @@ export const services = [
     slug: 'digital-marketing-setup',
     number: '06',
     name: 'Digital marketing setup',
+    seoTitle: 'Digital Marketing Analytics Setup | Shree Balaji Technologies',
+    metaDescription:
+      'Set up Google Analytics, Google Tag Manager and Meta Pixel events to measure website visits and agreed campaign actions.',
     description:
       'Campaign support with clear measurement foundations for understanding what is working.',
     icon: 'chart',
@@ -221,6 +239,9 @@ export const services = [
     slug: 'design-video',
     number: '07',
     name: 'Design & video',
+    seoTitle: 'Graphic Design & Video Editing | Shree Balaji Technologies',
+    metaDescription:
+      'Brand-consistent social graphics, ad creatives and short-form promotional video editing for Reels, Shorts and digital channels.',
     description:
       'Brand-ready graphics, social posts, ad creatives and short-form videos made for digital channels.',
     icon: 'creative',

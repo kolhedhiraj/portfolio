@@ -116,14 +116,20 @@ function Icon({ name, className = '' }) {
   )
 }
 
+function getActiveServiceSlug() {
+  const pathMatch = window.location.pathname.match(/\/services\/([^/]+)\/?$/)
+  const hashMatch = window.location.hash.match(/^#\/services\/([^/?#]+)/)
+  return pathMatch?.[1] ?? hashMatch?.[1] ?? null
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeServiceSlug, setActiveServiceSlug] = useState(() => {
-    const match = window.location.hash.match(/^#\/services\/([^/?#]+)/)
-    return match?.[1] ?? null
-  })
+  const [activeServiceSlug, setActiveServiceSlug] = useState(getActiveServiceSlug)
   const logoUrl = `${import.meta.env.BASE_URL}shree-balaji-technologies-logo.png`
   const baseUrl = import.meta.env.BASE_URL
+  const homeTitle = 'Website Development in Badlapur | Shree Balaji Technologies'
+  const homeDescription =
+    'Shree Balaji Technologies in Badlapur builds responsive websites, web apps and Shopify stores, with website maintenance, analytics setup, design and video services.'
   const email = 'kolhedhiraj76@gmail.com'
   const phone = '+917972074138'
   const whatsappUrl =
@@ -134,8 +140,7 @@ function App() {
 
   useEffect(() => {
     const syncServiceRoute = () => {
-      const match = window.location.hash.match(/^#\/services\/([^/?#]+)/)
-      const nextServiceSlug = match?.[1] ?? null
+      const nextServiceSlug = getActiveServiceSlug()
       setActiveServiceSlug(nextServiceSlug)
       setMenuOpen(false)
 
@@ -155,10 +160,19 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = activeService
-      ? `${activeService.name} | Shree Balaji Technologies`
-      : 'Shree Balaji Technologies | Innovate. Design. Transform.'
-  }, [activeService])
+    const title = activeService?.seoTitle ?? homeTitle
+    const description = activeService?.metaDescription ?? homeDescription
+    const canonicalUrl = activeService
+      ? `${window.location.origin}${baseUrl}services/${activeService.slug}/`
+      : `${window.location.origin}${baseUrl}`
+
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl)
+  }, [activeService, baseUrl, homeDescription, homeTitle])
 
   return (
     <div className="site-shell" id="top">
@@ -222,14 +236,14 @@ function App() {
                 Innovate <span>·</span> Design <span>·</span> Transform
               </p>
               <h1 id="hero-title">
-                Digital ideas,
+                Websites and apps,
                 <br />
-                <span>made real.</span>
+                <span>built for business.</span>
               </h1>
               <p className="hero-description">
-                Websites, software and creative solutions that help your
-                business take its next step—with thoughtful design and
-                dependable technology.
+                Shree Balaji Technologies in Badlapur builds mobile-friendly
+                websites, custom web apps and Shopify stores, with maintenance,
+                analytics and creative support.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#services">
@@ -322,7 +336,7 @@ function App() {
               {services.map((service) => (
                 <a
                   className="service-card"
-                  href={`#/services/${service.slug}`}
+                  href={`${baseUrl}services/${service.slug}/`}
                   key={service.slug}
                 >
                   <div className="service-card-top">
@@ -446,11 +460,11 @@ function App() {
 
       <footer className="site-footer">
         <div className="content-width footer-inner">
-          <a className="footer-brand" href="#top">
+          <a className="footer-brand" href={`${baseUrl}#top`}>
             <img src={logoUrl} alt="Shree Balaji Technologies" />
           </a>
           <p>Innovate <span>·</span> Design <span>·</span> Transform</p>
-          <a className="back-to-top" href="#top">Back to top <ArrowIcon diagonal /></a>
+          <a className="back-to-top" href={`${baseUrl}#top`}>Back to top <ArrowIcon diagonal /></a>
           <small>© {new Date().getFullYear()} Shree Balaji Technologies</small>
         </div>
       </footer>

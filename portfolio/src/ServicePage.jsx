@@ -39,7 +39,7 @@ function ServicePage({ service }) {
             <aside aria-label={`${service.name} summary`} className="service-summary-card">
               <div className="service-summary-top">
                 <span className="service-summary-icon">
-                    <span>{service.number}</span>
+                  <span>{service.number}</span>
                 </span>
                 <span className="service-number">{service.number} / 07</span>
               </div>
@@ -130,7 +130,7 @@ function ServicePage({ service }) {
             {relatedServices.map((item) => (
               <a
                 className="related-service-card"
-                href={`#/services/${item.slug}`}
+                href={`${baseUrl}services/${item.slug}/`}
                 key={item.slug}
               >
                 <span className="service-number">{item.number}</span>
