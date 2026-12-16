@@ -1,56 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { ArrowIcon } from './icons'
+import ServicePage from './ServicePage'
+import { services } from './services'
 import './App.css'
-
-const services = [
-  {
-    number: '01',
-    name: 'Website development',
-    description:
-      'Fast, mobile-friendly business websites, thoughtfully built with React, Next.js or WordPress.',
-    icon: 'browser',
-    tags: ['React', 'Next.js', 'WordPress'],
-  },
-  {
-    number: '02',
-    name: 'Web apps & portals',
-    description:
-      'Custom dashboards, portals and business applications shaped around the way your team works.',
-    icon: 'app',
-    tags: ['React', 'Angular', 'Node.js'],
-  },
-  {
-    number: '03',
-    name: 'E-commerce',
-    description:
-      'Shopify stores with smooth shopping journeys, payment setup and email marketing integration.',
-    icon: 'shop',
-    tags: ['Shopify', 'Payments', 'Email'],
-  },
-  {
-    number: '04',
-    name: 'Website & software care',
-    description:
-      'Keep the tools you rely on healthy with updates, troubleshooting, bug fixes and speed improvements.',
-    icon: 'care',
-    tags: ['Maintenance', 'Security', 'Performance'],
-  },
-  {
-    number: '05',
-    name: 'Digital marketing setup',
-    description:
-      'Campaign support with clear measurement foundations for understanding what is working.',
-    icon: 'chart',
-    tags: ['Google Analytics', 'Tag Manager', 'Meta Pixel'],
-  },
-  {
-    number: '06',
-    name: 'Design & video',
-    description:
-      'Brand-ready graphics, social posts, ad creatives and short-form videos made for digital channels.',
-    icon: 'creative',
-    tags: ['Graphic design', 'Reels', 'Shorts'],
-  },
-]
 
 const processSteps = [
   {
@@ -117,6 +69,14 @@ const iconArtwork = {
       <path d="m8.5 12 2.2 2.2 4.8-4.8" />
     </>
   ),
+  maintenance: (
+    <>
+      <path d="M4 5h16M4 12h16M4 19h16" />
+      <circle cx="8" cy="5" r="2" fill="currentColor" />
+      <circle cx="15" cy="12" r="2" fill="currentColor" />
+      <circle cx="10" cy="19" r="2" fill="currentColor" />
+    </>
+  ),
   chart: (
     <>
       <path d="M4 19V5M4 19h17" />
@@ -156,38 +116,55 @@ function Icon({ name, className = '' }) {
   )
 }
 
-function ArrowIcon({ diagonal = false }) {
-  return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      viewBox="0 0 20 20"
-      className="arrow-icon"
-    >
-      {diagonal ? (
-        <path d="M5 15 15 5M6 5h9v9" />
-      ) : (
-        <path d="M3 10h13m-5-5 5 5-5 5" />
-      )}
-    </svg>
-  )
-}
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeServiceSlug, setActiveServiceSlug] = useState(() => {
+    const match = window.location.hash.match(/^#\/services\/([^/?#]+)/)
+    return match?.[1] ?? null
+  })
   const logoUrl = `${import.meta.env.BASE_URL}shree-balaji-technologies-logo.png`
+  const baseUrl = import.meta.env.BASE_URL
   const email = 'kolhedhiraj76@gmail.com'
   const phone = '+917972074138'
   const whatsappUrl =
     'https://wa.me/917972074138?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20project.'
+  const activeService = services.find((service) => service.slug === activeServiceSlug)
 
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    const syncServiceRoute = () => {
+      const match = window.location.hash.match(/^#\/services\/([^/?#]+)/)
+      const nextServiceSlug = match?.[1] ?? null
+      setActiveServiceSlug(nextServiceSlug)
+      setMenuOpen(false)
+
+      requestAnimationFrame(() => {
+        if (nextServiceSlug) {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+          return
+        }
+
+        const targetId = window.location.hash.slice(1)
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })
+      })
+    }
+
+    window.addEventListener('hashchange', syncServiceRoute)
+    return () => window.removeEventListener('hashchange', syncServiceRoute)
+  }, [])
+
+  useEffect(() => {
+    document.title = activeService
+      ? `${activeService.name} | Shree Balaji Technologies`
+      : 'Shree Balaji Technologies | Innovate. Design. Transform.'
+  }, [activeService])
 
   return (
     <div className="site-shell" id="top">
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand-link" href="#top" onClick={closeMenu}>
+          <a className="brand-link" href={`${baseUrl}#top`} onClick={closeMenu}>
             <img
               className="brand-logo"
               src={logoUrl}
@@ -212,10 +189,10 @@ function App() {
             className={`main-nav${menuOpen ? ' is-open' : ''}`}
             id="primary-navigation"
           >
-            <a href="#services" onClick={closeMenu}>Services</a>
-            <a href="#approach" onClick={closeMenu}>Our approach</a>
-            <a href="#technology" onClick={closeMenu}>Technology</a>
-            <a className="nav-contact" href="#contact" onClick={closeMenu}>
+            <a href={`${baseUrl}#services`} onClick={closeMenu}>Services</a>
+            <a href={`${baseUrl}#approach`} onClick={closeMenu}>Our approach</a>
+            <a href={`${baseUrl}#technology`} onClick={closeMenu}>Technology</a>
+            <a className="nav-contact" href={`${baseUrl}#contact`} onClick={closeMenu}>
               Let&apos;s talk <ArrowIcon diagonal />
             </a>
           </nav>
@@ -223,6 +200,20 @@ function App() {
       </header>
 
       <main>
+        {activeServiceSlug ? (
+          activeService ? (
+            <ServicePage service={activeService} />
+          ) : (
+            <section className="service-not-found content-width">
+              <p className="eyebrow section-eyebrow">PAGE NOT FOUND</p>
+              <h1>This service page isn&apos;t available.</h1>
+              <a className="button button-primary" href={`${baseUrl}#services`}>
+                Browse services <ArrowIcon />
+              </a>
+            </section>
+          )
+        ) : (
+          <>
         <section aria-labelledby="hero-title" className="hero-section">
           <div className="hero-inner content-width">
             <div className="hero-copy">
@@ -329,7 +320,11 @@ function App() {
 
             <div className="services-grid">
               {services.map((service) => (
-                <article className="service-card" key={service.number}>
+                <a
+                  className="service-card"
+                  href={`#/services/${service.slug}`}
+                  key={service.slug}
+                >
                   <div className="service-card-top">
                     <span className="service-icon"><Icon name={service.icon} /></span>
                     <span className="service-number">{service.number}</span>
@@ -339,7 +334,10 @@ function App() {
                   <div className="service-tags">
                     {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
                   </div>
-                </article>
+                  <span className="service-card-link">
+                    Explore service <ArrowIcon diagonal />
+                  </span>
+                </a>
               ))}
             </div>
           </div>
@@ -442,6 +440,8 @@ function App() {
             </div>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       <footer className="site-footer">
