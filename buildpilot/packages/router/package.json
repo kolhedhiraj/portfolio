@@ -1,0 +1,11 @@
+{
+  "name": "@buildpilot/router",
+  "version": "0.1.0",
+  "description": "Client-side routing for BuildPilot applications",
+  "type": "module",
+  "exports": "./src/index.js",
+  "peerDependencies": {
+    "buildpilot": "0.1.0"
+  },
+  "license": "MIT"
+}

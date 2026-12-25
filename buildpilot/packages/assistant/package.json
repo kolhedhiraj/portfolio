@@ -1,0 +1,11 @@
+{
+  "name": "@buildpilot/assistant",
+  "version": "0.1.0",
+  "description": "An opt-in project assistant with reviewable file proposals for BuildPilot",
+  "type": "module",
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

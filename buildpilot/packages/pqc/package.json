@@ -1,0 +1,11 @@
+{
+  "name": "@buildpilot/pqc",
+  "version": "0.1.0",
+  "description": "Experimental Node.js ML-KEM and ML-DSA helpers",
+  "type": "module",
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "license": "MIT"
+}

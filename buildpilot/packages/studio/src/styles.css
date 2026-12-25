@@ -1,0 +1,140 @@
+.bp-studio {
+  color: var(--bp-color-text, #172033);
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 auto;
+  max-width: 56rem;
+  padding: 2rem 1rem;
+}
+
+.bp-studio__header h1,
+.bp-studio__result h2 {
+  margin: 0;
+}
+
+.bp-studio__form {
+  background: var(--bp-color-surface, #fff);
+  border: 1px solid var(--bp-color-border, #c7ceda);
+  border-radius: var(--bp-radius, 0.5rem);
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.bp-studio__form label {
+  font-weight: 600;
+}
+
+.bp-studio__form textarea {
+  border: 1px solid var(--bp-color-border, #c7ceda);
+  border-radius: var(--bp-radius, 0.5rem);
+  color: inherit;
+  font: inherit;
+  padding: 0.75rem;
+  resize: vertical;
+}
+
+.bp-studio__form textarea:focus-visible {
+  outline: 3px solid var(--bp-color-focus, #7c9cff);
+  outline-offset: 2px;
+}
+
+.bp-studio__error {
+  color: var(--bp-color-danger, #b42318);
+  margin: 0;
+}
+
+.bp-studio__result {
+  border-top: 1px solid var(--bp-color-border, #c7ceda);
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+}
+
+.bp-studio__editor {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bp-studio__editor h2,
+.bp-studio__editor p {
+  margin: 0;
+}
+
+.bp-studio__blocks {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bp-studio__blocks .bp-studio__blocks {
+  border-left: 2px solid var(--bp-color-border, #c7ceda);
+  margin-left: 0.5rem;
+  padding-left: 1rem;
+}
+
+.bp-studio__block {
+  border: 1px solid var(--bp-color-border, #c7ceda);
+  border-radius: var(--bp-radius, 0.5rem);
+  padding: 0.75rem;
+}
+
+.bp-studio__block[draggable="true"] {
+  cursor: grab;
+}
+
+.bp-studio__block-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bp-studio__properties {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  margin-top: 0.75rem;
+}
+
+.bp-studio__property {
+  display: grid;
+  font-weight: 600;
+  gap: 0.35rem;
+}
+
+.bp-studio__property input,
+.bp-studio__property select,
+.bp-studio__property textarea {
+  border: 1px solid var(--bp-color-border, #c7ceda);
+  border-radius: var(--bp-radius, 0.5rem);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  min-width: 0;
+  padding: 0.5rem;
+}
+
+.bp-studio__property input:focus-visible,
+.bp-studio__property select:focus-visible,
+.bp-studio__property textarea:focus-visible {
+  outline: 3px solid var(--bp-color-focus, #7c9cff);
+  outline-offset: 2px;
+}
+
+.bp-studio__block-preview {
+  border-top: 1px solid var(--bp-color-border, #c7ceda);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.bp-studio__page {
+  background: var(--bp-color-surface, #fff);
+  border: 1px solid var(--bp-color-border, #c7ceda);
+  border-radius: var(--bp-radius, 0.5rem);
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}

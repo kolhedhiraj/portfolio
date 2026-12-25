@@ -1,0 +1,14 @@
+{
+  "name": "@buildpilot/react-bridge",
+  "version": "0.1.0",
+  "description": "Mount existing React views in BuildPilot applications",
+  "type": "module",
+  "exports": "./src/index.js",
+  "peerDependencies": {
+    "buildpilot": "0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

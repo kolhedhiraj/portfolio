@@ -1,0 +1,139 @@
+:root {
+  --bp-color-primary: #3157d5;
+  --bp-color-primary-hover: #2446b8;
+  --bp-color-danger: #b42318;
+  --bp-color-text: #172033;
+  --bp-color-muted: #536078;
+  --bp-color-border: #c7ceda;
+  --bp-color-surface: #ffffff;
+  --bp-color-focus: #7c9cff;
+  --bp-radius: 0.5rem;
+}
+
+.bp-button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--bp-radius);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.bp-button:focus-visible,
+.bp-field__input:focus-visible {
+  outline: 3px solid var(--bp-color-focus);
+  outline-offset: 2px;
+}
+
+.bp-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.bp-button--primary {
+  background: var(--bp-color-primary);
+  color: #fff;
+}
+
+.bp-button--primary:hover:not(:disabled) {
+  background: var(--bp-color-primary-hover);
+}
+
+.bp-button--secondary,
+.bp-button--quiet {
+  background: var(--bp-color-surface);
+  border-color: var(--bp-color-border);
+  color: var(--bp-color-text);
+}
+
+.bp-button--danger {
+  background: var(--bp-color-danger);
+  color: #fff;
+}
+
+.bp-stack {
+  display: flex;
+}
+
+.bp-stack--row {
+  align-items: center;
+  flex-direction: row;
+}
+
+.bp-stack--column {
+  flex-direction: column;
+}
+
+.bp-stack--gap-small {
+  gap: 0.5rem;
+}
+
+.bp-stack--gap-medium {
+  gap: 1rem;
+}
+
+.bp-stack--gap-large {
+  gap: 1.5rem;
+}
+
+.bp-field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.bp-field__label {
+  color: var(--bp-color-text);
+  font-weight: 600;
+}
+
+.bp-field__input {
+  background: var(--bp-color-surface);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius);
+  color: var(--bp-color-text);
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.bp-field__input[aria-invalid="true"] {
+  border-color: var(--bp-color-danger);
+}
+
+.bp-field__description,
+.bp-field__error {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.bp-field__description {
+  color: var(--bp-color-muted);
+}
+
+.bp-field__error {
+  color: var(--bp-color-danger);
+}
+
+.bp-card {
+  background: var(--bp-color-surface);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius);
+  color: var(--bp-color-text);
+  padding: 1.25rem;
+}
+
+.bp-card__title {
+  font-size: 1.125rem;
+  margin: 0 0 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-button {
+    transition: none;
+  }
+}

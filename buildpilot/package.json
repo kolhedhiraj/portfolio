@@ -1,0 +1,17 @@
+{
+  "name": "buildpilot-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BuildPilot framework and package workspace",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test packages/*/test/*.test.js",
+    "benchmark": "npm run benchmark --workspace buildpilot"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

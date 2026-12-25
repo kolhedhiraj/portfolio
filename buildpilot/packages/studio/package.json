@@ -1,0 +1,15 @@
+{
+  "name": "@buildpilot/studio",
+  "version": "0.1.0",
+  "description": "A prompt-to-preview starter studio for BuildPilot",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "@buildpilot/ui": "0.1.0",
+    "buildpilot": "0.1.0"
+  },
+  "license": "MIT"
+}

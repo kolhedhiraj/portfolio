@@ -1,0 +1,8 @@
+{
+  "name": "@buildpilot/device",
+  "version": "0.1.0",
+  "description": "Permission-aware browser device capability helpers for BuildPilot",
+  "type": "module",
+  "exports": "./src/index.js",
+  "license": "MIT"
+}

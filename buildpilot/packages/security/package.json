@@ -1,0 +1,14 @@
+{
+  "name": "@buildpilot/security",
+  "version": "0.1.0",
+  "description": "Local-first AST-assisted security checks for BuildPilot projects",
+  "type": "module",
+  "exports": "./src/index.js",
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@buildpilot/compiler",
+  "version": "0.1.0",
+  "description": "Build-time JSX, TSX, and restricted Angular-template compilation for BuildPilot",
+  "type": "module",
+  "exports": "./src/index.js",
+  "dependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "peerDependencies": {
+    "buildpilot": "0.1.0"
+  },
+  "license": "MIT"
+}

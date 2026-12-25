@@ -1,0 +1,14 @@
+{
+  "name": "@buildpilot/ui",
+  "version": "0.1.0",
+  "description": "Accessible starter UI components for BuildPilot",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles.css": "./src/styles.css"
+  },
+  "peerDependencies": {
+    "buildpilot": "0.1.0"
+  },
+  "license": "MIT"
+}

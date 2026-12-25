@@ -1,0 +1,18 @@
+{
+  "name": "buildpilot",
+  "version": "0.1.0",
+  "description": "The independent core runtime for BuildPilot",
+  "type": "module",
+  "exports": {
+    ".": "./src/runtime.js",
+    "./jsx-runtime": "./src/jsx-runtime.js",
+    "./jsx-dev-runtime": "./src/jsx-runtime.js"
+  },
+  "scripts": {
+    "benchmark": "node benchmark/runtime.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
